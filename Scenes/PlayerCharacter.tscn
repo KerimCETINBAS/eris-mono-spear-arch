@@ -1,0 +1,42 @@
+[gd_scene load_steps=10 format=3 uid="uid://lk3ghhjdv4b4"]
+
+[ext_resource type="Script" uid="uid://dd5ykd4d7ohf" path="res://Scripts/Entities/PlayerCharacter.cs" id="1_2getf"]
+[ext_resource type="Script" uid="uid://b3tfhiyinq4qd" path="res://Scripts/Core/State.cs" id="2_mdaju"]
+[ext_resource type="Script" uid="uid://8d20p3s34tfj" path="res://Scripts/States/HitPoint.cs" id="3_r4x55"]
+[ext_resource type="Texture2D" uid="uid://prujxur00epf" path="res://icon.svg" id="4_r4x55"]
+[ext_resource type="Script" uid="uid://cnwq0cjroa42b" path="res://Scripts/States/VelocityState.cs" id="4_wnmxb"]
+[ext_resource type="Script" uid="uid://dnih21e4d7ru2" path="res://Scripts/Replicators/KeyboardReplicator.cs" id="5_id6tp"]
+[ext_resource type="Script" uid="uid://b51uuo0u32blw" path="res://Scripts/Processors/VelocityProcessor.cs" id="6_id6tp"]
+
+[sub_resource type="Resource" id="Resource_id6tp"]
+script = ExtResource("3_r4x55")
+metadata/_custom_type_script = "uid://8d20p3s34tfj"
+
+[sub_resource type="Resource" id="Resource_k5f8r"]
+script = ExtResource("4_wnmxb")
+metadata/_custom_type_script = "uid://cnwq0cjroa42b"
+
+[node name="PlayerCharacter" type="Node2D"]
+script = ExtResource("1_2getf")
+States = Array[ExtResource("2_mdaju")]([SubResource("Resource_id6tp"), SubResource("Resource_k5f8r")])
+metadata/_custom_type_script = "uid://dd5ykd4d7ohf"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("4_r4x55")
+
+[node name="Replicators" type="Node" parent="."]
+
+[node name="KeyboardReplicator" type="Node" parent="Replicators" node_paths=PackedStringArray("Entity")]
+script = ExtResource("5_id6tp")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://dnih21e4d7ru2"
+
+[node name="Processors" type="Node" parent="."]
+
+[node name="VelocityProcessor" type="Node" parent="Processors" node_paths=PackedStringArray("CharacterBody2D", "Entity")]
+script = ExtResource("6_id6tp")
+CharacterBody2D = NodePath("../../CharacterBody2D")
+Entity = NodePath("../..")
+metadata/_custom_type_script = "uid://b51uuo0u32blw"
