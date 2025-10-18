@@ -94,12 +94,16 @@ Replicators react to **input** or **events** and update `State` through safe, di
 [GlobalClass]
 public sealed partial class VelocityProcessor : Processor
 {
-    public override void _Process(double delta)
+    
+    [Export] public CharacterBody2D Body { get; set; }
+    
+    public override void _PhysicsProcess(double delta)
     {
         if (Entity.GetState<VelocityState>() is not { } velocityState)
             return;
 
-        Entity.Position += velocityState.Direction * velocityState.Speed * (float)delta;
+        Body.Velocity = velocityState.Direction * velocityState.Speed;
+        Body.MoveAndSlide();
     }
 }
 ```
